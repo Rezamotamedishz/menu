@@ -15,6 +15,7 @@ export const menuItems = pgTable("menu_items", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   price: integer("price").notNull(), // Price in tomans
+  discountPercent: integer("discount_percent").default(0), // Discount percentage (0-100)
   categoryId: varchar("category_id").notNull().references(() => categories.id, { onDelete: "cascade" }),
   imageUrl: text("image_url"),
   isAvailable: boolean("is_available").notNull().default(true),

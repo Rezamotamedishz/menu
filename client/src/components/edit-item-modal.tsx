@@ -19,6 +19,7 @@ import type { MenuItemWithCategory, Category } from "@shared/schema";
 const formSchema = z.object({
   name: z.string().min(1, "نام آیتم الزامی است"),
   price: z.number().min(1, "قیمت باید بیشتر از صفر باشد"),
+  discountPercent: z.number().min(0).max(100).default(0),
   categoryId: z.string().min(1, "دسته‌بندی الزامی است"),
   imageUrl: z.string().optional(),
   isAvailable: z.boolean(),
@@ -44,6 +45,7 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
     defaultValues: {
       name: item.name || "",
       price: item.price || 0,
+      discountPercent: item.discountPercent || 0,
       categoryId: item.categoryId || "",
       imageUrl: item.imageUrl || "",
       isAvailable: item.isAvailable ?? true,
@@ -151,7 +153,7 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <FormField
                 control={form.control}
                 name="price"
@@ -164,6 +166,27 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
                         {...field}
                         onChange={(e) => field.onChange(Number(e.target.value))}
                         data-testid="input-item-price"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="discountPercent"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>تخفیف (%)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        {...field}
+                        onChange={(e) => field.onChange(Number(e.target.value))}
+                        data-testid="input-item-discount"
                       />
                     </FormControl>
                     <FormMessage />
