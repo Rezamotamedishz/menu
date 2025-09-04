@@ -12,6 +12,8 @@ import { Switch } from "@/components/ui/switch";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { Image } from "lucide-react";
+import ImageGalleryModal from "./image-gallery-modal";
 import type { MenuItemWithCategory, Category } from "@shared/schema";
 
 const formSchema = z.object({
@@ -36,6 +38,7 @@ interface EditItemModalProps {
 export default function EditItemModal({ item, categories, onClose, onSave }: EditItemModalProps) {
   const { toast } = useToast();
   const isNew = !item.id;
+  const [showImageGallery, setShowImageGallery] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -216,14 +219,36 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
               name="imageUrl"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>آدرس تصویر</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="https://example.com/image.jpg"
-                      {...field}
-                      data-testid="input-item-image"
-                    />
-                  </FormControl>
+                  <FormLabel>تصویر محصول</FormLabel>
+                  <div className="space-y-3">
+                    <FormControl>
+                      <Input
+                        placeholder="https://example.com/image.jpg"
+                        {...field}
+                        data-testid="input-item-image"
+                        className="rounded-full"
+                      />
+                    </FormControl>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setShowImageGallery(true)}
+                      className="w-full rounded-full"
+                      data-testid="button-open-gallery"
+                    >
+                      <Image className="h-4 w-4 mr-2" />
+                      انتخاب از گالری
+                    </Button>
+                    {field.value && (
+                      <div className="rounded-3xl overflow-hidden border border-border max-w-xs">
+                        <img
+                          src={field.value}
+                          alt="پیش‌نمایش"
+                          className="w-full h-32 object-cover"
+                        />
+                      </div>
+                    )}
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
@@ -245,6 +270,16 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
           </form>
         </Form>
       </DialogContent>
+      
+      {showImageGallery && (
+        <ImageGalleryModal
+          onSelect={(imageUrl) => {
+            form.setValue("imageUrl", imageUrl);
+            setShowImageGallery(false);
+          }}
+          onClose={() => setShowImageGallery(false)}
+        />
+      )}
     </Dialog>
   );
 }

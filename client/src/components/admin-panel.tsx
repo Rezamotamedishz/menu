@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Plus, Edit, Trash2, Coffee, List, DollarSign, BarChart } from "lucide-react";
 import EditItemModal from "./edit-item-modal";
 import AddCategoryModal from "./add-category-modal";
+import EditCategoryModal from "./edit-category-modal";
 import type { MenuItemWithCategory, Category } from "@shared/schema";
 
 interface Stats {
@@ -24,6 +26,7 @@ export default function AdminPanel() {
   const [selectedTab, setSelectedTab] = useState("dashboard");
   const [editingItem, setEditingItem] = useState<MenuItemWithCategory | null>(null);
   const [showAddCategory, setShowAddCategory] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
 
@@ -50,6 +53,36 @@ export default function AdminPanel() {
     return new Intl.NumberFormat('fa-IR').format(price) + ' تومان';
   };
 
+  const deleteItemMutation = useMutation({
+    mutationFn: async (itemId: string) => {
+      return apiRequest("DELETE", `/api/menu-items/${itemId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/menu-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats"] });
+    },
+  });
+
+  const toggleAvailabilityMutation = useMutation({
+    mutationFn: async ({ itemId, isAvailable }: { itemId: string; isAvailable: boolean }) => {
+      return apiRequest("PUT", `/api/menu-items/${itemId}`, { isAvailable });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/menu-items"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats"] });
+    },
+  });
+
+  const handleDeleteItem = (itemId: string) => {
+    if (confirm("آیا از حذف این آیتم اطمینان دارید؟")) {
+      deleteItemMutation.mutate(itemId);
+    }
+  };
+
+  const handleToggleAvailability = (itemId: string, isAvailable: boolean) => {
+    toggleAvailabilityMutation.mutate({ itemId, isAvailable });
+  };
+
   if (statsLoading || itemsLoading || categoriesLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -65,7 +98,7 @@ export default function AdminPanel() {
     <div className="min-h-screen bg-background">
       {/* View Toggle */}
       <div className="fixed top-4 left-4 z-50">
-        <div className="bg-card border border-border rounded-lg p-1 shadow-lg">
+        <div className="bg-card border border-border rounded-3xl p-1 shadow-lg">
           <Link href="/">
             <Button
               variant="ghost"
@@ -339,12 +372,14 @@ export default function AdminPanel() {
                                   variant="ghost"
                                   size="sm"
                                   className="text-destructive hover:text-destructive/80"
+                                  onClick={() => handleDeleteItem(item.id)}
                                   data-testid={`button-delete-${item.id}`}
                                 >
                                   <Trash2 className="h-4 w-4" />
                                 </Button>
                                 <Switch 
                                   checked={item.isAvailable}
+                                  onCheckedChange={(checked) => handleToggleAvailability(item.id, checked)}
                                   className="data-[state=checked]:bg-primary"
                                   data-testid={`switch-available-${item.id}`}
                                 />
@@ -367,11 +402,11 @@ export default function AdminPanel() {
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {categories?.map((category) => (
-                      <Card key={category.id} className="border-2" data-testid={`card-category-${category.id}`}>
+                      <Card key={category.id} className="border-2 rounded-3xl" data-testid={`card-category-${category.id}`}>
                         <CardContent className="p-4">
                           <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-3">
-                              <div className="bg-primary/20 p-2 rounded-lg">
+                              <div className="bg-primary/20 p-2 rounded-2xl">
                                 <i className={`${category.icon} text-primary`}></i>
                               </div>
                               <h3 className="font-semibold text-foreground" data-testid={`text-category-name-${category.id}`}>
@@ -379,11 +414,14 @@ export default function AdminPanel() {
                               </h3>
                             </div>
                             <div className="flex items-center gap-1">
-                              <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
+                              <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                className="text-primary hover:text-primary/80"
+                                onClick={() => setEditingCategory(category)}
+                                data-testid={`button-edit-category-${category.id}`}
+                              >
                                 <Edit className="h-4 w-4" />
-                              </Button>
-                              <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive/80">
-                                <Trash2 className="h-4 w-4" />
                               </Button>
                             </div>
                           </div>
@@ -406,9 +444,9 @@ export default function AdminPanel() {
                 <CardContent>
                   <div className="space-y-4">
                     {menuItems?.map((item) => (
-                      <div key={item.id} className="flex items-center justify-between p-4 border border-border rounded-lg" data-testid={`pricing-item-${item.id}`}>
+                      <div key={item.id} className="flex items-center justify-between p-4 border border-border rounded-3xl" data-testid={`pricing-item-${item.id}`}>
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center overflow-hidden">
+                          <div className="w-12 h-12 bg-muted rounded-2xl flex items-center justify-center overflow-hidden">
                             {item.imageUrl ? (
                               <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover" />
                             ) : (
@@ -460,6 +498,17 @@ export default function AdminPanel() {
           onClose={() => setShowAddCategory(false)}
           onSave={() => {
             setShowAddCategory(false);
+            refetchCategories();
+          }}
+        />
+      )}
+
+      {editingCategory && (
+        <EditCategoryModal
+          category={editingCategory}
+          onClose={() => setEditingCategory(null)}
+          onSave={() => {
+            setEditingCategory(null);
             refetchCategories();
           }}
         />

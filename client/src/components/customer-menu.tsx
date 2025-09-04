@@ -31,7 +31,7 @@ export default function CustomerMenu() {
     <div className="min-h-screen bg-background">
       {/* View Toggle */}
       <div className="fixed top-4 left-4 z-50">
-        <div className="bg-card border border-border rounded-lg p-1 shadow-lg">
+        <div className="bg-card border border-border rounded-3xl p-1 shadow-lg">
           <Button
             variant="default"
             size="sm"

@@ -10,7 +10,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
   };
 
   return (
-    <div className="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-testid={`card-menu-item-${item.id}`}>
+    <div className="menu-card bg-card rounded-3xl overflow-hidden shadow-lg border border-border" data-testid={`card-menu-item-${item.id}`}>
       {item.imageUrl && (
         <img 
           src={item.imageUrl} 
