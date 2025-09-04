@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کافه منو - سیستم مدیریت منو آنلاین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                    serif: ["var(--font-serif)"],
+                    mono: ["var(--font-mono)"],
+                }
+            },
+        }
+    };
+    </script>
+    
+    <style>
+        :root {
+            --radius: 0.75rem;
+            /* Light Theme - Emerald & Cream */
+            --background: hsl(48 96% 89%); /* Cream background */
+            --foreground: hsl(215 25% 27%); /* Dark gray text */
+            --card: hsl(48 100% 97%); /* Light cream cards */
+            --card-foreground: hsl(215 25% 27%);
+            --popover: hsl(48 100% 97%);
+            --popover-foreground: hsl(215 25% 27%);
+            --primary: hsl(160 84% 39%); /* Emerald green */
+            --primary-foreground: hsl(48 100% 97%);
+            --secondary: hsl(84 100% 59%); /* Sage green */
+            --secondary-foreground: hsl(215 25% 27%);
+            --muted: hsl(48 30% 85%); /* Muted cream */
+            --muted-foreground: hsl(215 13% 65%);
+            --accent: hsl(45 93% 47%); /* Warm amber */
+            --accent-foreground: hsl(215 25% 27%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(48 100% 97%);
+            --border: hsl(160 20% 82%);
+            --input: hsl(48 100% 97%);
+            --ring: hsl(160 84% 39%);
+            
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-serif: 'Source Sans Pro', serif;
+            --font-mono: ui-monospace, monospace;
+        }
+        
+        .dark {
+            --background: hsl(215 28% 12%);
+            --foreground: hsl(48 95% 95%);
+            --card: hsl(215 28% 17%);
+            --card-foreground: hsl(48 95% 95%);
+            --popover: hsl(215 28% 17%);
+            --popover-foreground: hsl(48 95% 95%);
+            --primary: hsl(160 84% 39%);
+            --primary-foreground: hsl(48 100% 97%);
+            --secondary: hsl(215 28% 22%);
+            --secondary-foreground: hsl(48 95% 95%);
+            --muted: hsl(215 28% 22%);
+            --muted-foreground: hsl(215 20% 65%);
+            --accent: hsl(215 28% 22%);
+            --accent-foreground: hsl(48 95% 95%);
+            --destructive: hsl(0 62% 30%);
+            --destructive-foreground: hsl(48 95% 95%);
+            --border: hsl(215 28% 22%);
+            --input: hsl(215 28% 22%);
+            --ring: hsl(160 84% 39%);
+        }
+        
+        * {
+            border-color: hsl(var(--border));
+        }
+        
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            font-family: var(--font-sans);
+        }
+        
+        .menu-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -3px rgba(5, 150, 105, 0.1), 0 4px 6px -2px rgba(5, 150, 105, 0.05);
+        }
+        
+        .admin-sidebar {
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(160 70% 45%) 100%);
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(45 80% 55%) 100%);
+        }
+        
+        .floating-btn {
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px -12px rgba(5, 150, 105, 0.4);
+        }
+        
+        .category-nav {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background">
+    
+    <!-- @COMPONENT: AppContainer [main app wrapper] -->
+    <div id="app-container" class="min-h-screen">
+        
+        <!-- @COMPONENT: ViewToggle [switches between customer and admin views] -->
+        <div class="fixed top-4 left-4 z-50">
+            <div class="bg-card border border-border rounded-lg p-1 shadow-lg">
+                <button id="customer-view-btn" class="px-3 py-2 text-sm font-medium rounded-md transition-all bg-primary text-primary-foreground">
+                    نمای مشتری
+                </button>
+                <button id="admin-view-btn" class="px-3 py-2 text-sm font-medium rounded-md transition-all text-muted-foreground hover:text-foreground">
+                    پنل مدیریت
+                </button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ViewToggle -->
+
+        <!-- @COMPONENT: CustomerMenu [customer-facing menu display] -->
+        <div id="customer-view" class="min-h-screen">
+            
+            <!-- @COMPONENT: MenuHeader [cafe branding and intro] -->
+            <header class="relative overflow-hidden">
+                <!-- Beautiful coffee shop interior background -->
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20"></div>
+                <!-- Modern minimalist coffee shop interior with warm lighting and wooden elements -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1442975631115-c4f7b05b8a2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');"></div>
+                
+                <div class="relative container mx-auto px-6 py-16 text-center">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-4 text-foreground" style="font-family: var(--font-serif);">
+                        کافه آرامش
+                    </h1>
+                    <p class="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+                        تجربه‌ای فراموش‌نشدنی از طعم‌های اصیل قهوه و دسرهای خانگی در فضایی دنج و آرامش‌بخش
+                    </p>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: MenuHeader -->
+
+            <!-- @COMPONENT: CategoryNavigation [sticky category navigation bar] -->
+            <nav class="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
+                <div class="container mx-auto px-6">
+                    <div class="category-nav flex space-x-1 space-x-reverse overflow-x-auto py-4">
+                        <!-- @MAP: categories.map(category => ( -->
+                        <button class="category-btn flex-shrink-0 px-6 py-2 rounded-full text-sm font-medium transition-all bg-primary text-primary-foreground shadow-md">
+                            نوشیدنی‌های گرم
+                        </button>
+                        <button class="category-btn flex-shrink-0 px-6 py-2 rounded-full text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground">
+                            نوشیدنی‌های سرد
+                        </button>
+                        <button class="category-btn flex-shrink-0 px-6 py-2 rounded-full text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground">
+                            کیک و دسر
+                        </button>
+                        <button class="category-btn flex-shrink-0 px-6 py-2 rounded-full text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground">
+                            صبحانه و ناهار
+                        </button>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </nav>
+            <!-- @END_COMPONENT: CategoryNavigation -->
+
+            <!-- @COMPONENT: MenuContent [main menu items display] -->
+            <main class="container mx-auto px-6 py-12">
+                
+                <!-- @COMPONENT: MenuSection [category section with items] -->
+                <section class="mb-16" data-category="hot-drinks">
+                    <h2 class="text-3xl font-bold mb-8 text-foreground flex items-center gap-3">
+                        <i class="fas fa-coffee text-primary"></i>
+                        نوشیدنی‌های گرم
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- @MAP: hotDrinks.map(item => ( -->
+                        <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-mock="true">
+                            <!-- Steaming cup of espresso on a wooden table with coffee beans -->
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                                 alt="اسپرسو کلاسیک" 
+                                 class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-semibold text-foreground" data-bind="item.name">اسپرسو کلاسیک</h3>
+                                    <span class="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold" data-bind="item.price">۴۵,۰۰۰ تومان</span>
+                                </div>
+                                <p class="text-muted-foreground text-sm leading-relaxed" data-bind="item.description">
+                                    قهوه‌ای غلیظ و عطرآگین تهیه شده از بهترین دانه‌های قهوه ایتالیایی
+                                </p>
+                                <div class="flex items-center gap-2 mt-4">
+                                    <div class="flex text-accent text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-xs text-muted-foreground">(۲۸ نظر)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-mock="true">
+                            <!-- Cappuccino with artistic latte art in a white cup -->
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                                 alt="کاپوچینو هنری" 
+                                 class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-semibold text-foreground">کاپوچینو هنری</h3>
+                                    <span class="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold">۵۵,۰۰۰ تومان</span>
+                                </div>
+                                <p class="text-muted-foreground text-sm leading-relaxed">
+                                    ترکیبی هماهنگ از اسپرسو، شیر بخارپز و کف شیر با هنر لته آرت
+                                </p>
+                                <div class="flex items-center gap-2 mt-4">
+                                    <div class="flex text-accent text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-xs text-muted-foreground">(۱۵ نظر)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-mock="true">
+                            <!-- Turkish coffee served in traditional copper pot and small cup -->
+                            <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                                 alt="قهوه ترک" 
+                                 class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-semibold text-foreground">قهوه ترک سنتی</h3>
+                                    <span class="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold">۳۸,۰۰۰ تومان</span>
+                                </div>
+                                <p class="text-muted-foreground text-sm leading-relaxed">
+                                    قهوه‌ای اصیل و سنتی با طعمی منحصر به فرد، همراه با شیرینی محلی
+                                </p>
+                                <div class="flex items-center gap-2 mt-4">
+                                    <div class="flex text-accent text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-xs text-muted-foreground">(۱۲ نظر)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </section>
+                <!-- @END_COMPONENT: MenuSection -->
+
+                <!-- Cold Drinks Section -->
+                <section class="mb-16" data-category="cold-drinks">
+                    <h2 class="text-3xl font-bold mb-8 text-foreground flex items-center gap-3">
+                        <i class="fas fa-glass-water text-primary"></i>
+                        نوشیدنی‌های سرد
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-mock="true">
+                            <!-- Iced coffee with whipped cream and caramel drizzle -->
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                                 alt="آیس کافی کارامل" 
+                                 class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-semibold text-foreground">آیس کافی کارامل</h3>
+                                    <span class="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold">۶۲,۰۰۰ تومان</span>
+                                </div>
+                                <p class="text-muted-foreground text-sm leading-relaxed">
+                                    قهوه سرد با خامه و سس کارامل خانگی، مناسب روزهای گرم
+                                </p>
+                                <div class="flex items-center gap-2 mt-4">
+                                    <div class="flex text-accent text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-xs text-muted-foreground">(۳۱ نظر)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-mock="true">
+                            <!-- Fresh fruit smoothie with berries and mint -->
+                            <img src="https://pixabay.com/get/gab68e2ed22a961e4ea612b7927c94276ee7cf49ea1291f7049670747371b9bb78af990c621ae6d893a7a26288a3f348c0b296cbe8e842e67d4dbd13484b66fbf_1280.jpg" 
+                                 alt="اسموتی میوه‌ای طبیعی" 
+                                 class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-semibold text-foreground">اسموتی میوه‌ای طبیعی</h3>
+                                    <span class="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold">۴۸,۰۰۰ تومان</span>
+                                </div>
+                                <p class="text-muted-foreground text-sm leading-relaxed">
+                                    ترکیبی از میوه‌های تازه فصل با شیر بادام و عسل طبیعی
+                                </p>
+                                <div class="flex items-center gap-2 mt-4">
+                                    <div class="flex text-accent text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-xs text-muted-foreground">(۱۹ نظر)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Desserts Section -->
+                <section class="mb-16" data-category="desserts">
+                    <h2 class="text-3xl font-bold mb-8 text-foreground flex items-center gap-3">
+                        <i class="fas fa-birthday-cake text-primary"></i>
+                        کیک و دسر
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg border border-border" data-mock="true">
+                            <!-- Chocolate cake slice with berries and powdered sugar -->
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                                 alt="کیک شکلاتی خانگی" 
+                                 class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-semibold text-foreground">کیک شکلاتی خانگی</h3>
+                                    <span class="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold">۷۵,۰۰۰ تومان</span>
+                                </div>
+                                <p class="text-muted-foreground text-sm leading-relaxed">
+                                    کیک شکلاتی مرطوب با کرم شکلات تلخ و تزئین میوه‌های تازه
+                                </p>
+                                <div class="flex items-center gap-2 mt-4">
+                                    <div class="flex text-accent text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-xs text-muted-foreground">(۴۲ نظر)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+            <!-- @END_COMPONENT: MenuContent -->
+            
+        </div>
+        <!-- @END_COMPONENT: CustomerMenu -->
+
+        <!-- @COMPONENT: AdminPanel [comprehensive admin dashboard] -->
+        <div id="admin-view" class="min-h-screen hidden">
+            
+            <div class="flex">
+                <!-- @COMPONENT: AdminSidebar [navigation for admin functions] -->
+                <aside class="admin-sidebar w-64 min-h-screen text-primary-foreground shadow-xl">
+                    <div class="p-6">
+                        <h2 class="text-xl font-bold mb-8 text-center">پنل مدیریت منو</h2>
+                        
+                        <nav class="space-y-2">
+                            <button class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all bg-primary-foreground/20 text-primary-foreground">
+                                <i class="fas fa-tachometer-alt"></i>
+                                داشبورد
+                            </button>
+                            <button class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all hover:bg-primary-foreground/10">
+                                <i class="fas fa-list"></i>
+                                دسته‌بندی‌ها
+                            </button>
+                            <button class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all hover:bg-primary-foreground/10">
+                                <i class="fas fa-utensils"></i>
+                                آیتم‌های منو
+                            </button>
+                            <button class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all hover:bg-primary-foreground/10">
+                                <i class="fas fa-dollar-sign"></i>
+                                مدیریت قیمت
+                            </button>
+                            <button class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all hover:bg-primary-foreground/10">
+                                <i class="fas fa-chart-bar"></i>
+                                گزارشات
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+                <!-- @END_COMPONENT: AdminSidebar -->
+
+                <!-- @COMPONENT: AdminContent [main admin content area] -->
+                <main class="flex-1 bg-background">
+                    
+                    <!-- @COMPONENT: AdminHeader [top bar with actions] -->
+                    <header class="bg-card border-b border-border px-6 py-4 shadow-sm">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h1 class="text-2xl font-bold text-foreground">مدیریت منو کافه</h1>
+                                <p class="text-muted-foreground text-sm mt-1">آیتم‌ها و دسته‌بندی‌های منو را مدیریت کنید</p>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <button class="floating-btn text-primary-foreground px-4 py-2 rounded-lg shadow-lg transition-all hover:shadow-xl">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    افزودن آیتم جدید
+                                </button>
+                                <button class="bg-secondary text-secondary-foreground px-4 py-2 rounded-lg shadow-lg transition-all hover:shadow-xl">
+                                    <i class="fas fa-folder-plus mr-2"></i>
+                                    دسته‌بندی جدید
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+                    <!-- @END_COMPONENT: AdminHeader -->
+
+                    <!-- @COMPONENT: AdminDashboard [main dashboard content] -->
+                    <div class="p-6">
+                        
+                        <!-- @COMPONENT: StatsCards [overview statistics] -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-card p-6 rounded-xl shadow-lg border border-border" data-mock="true">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-muted-foreground text-sm">کل آیتم‌ها</p>
+                                        <p class="text-2xl font-bold text-foreground" data-bind="stats.totalItems">۲۴</p>
+                                    </div>
+                                    <div class="bg-primary/20 p-3 rounded-full">
+                                        <i class="fas fa-utensils text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-lg border border-border" data-mock="true">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-muted-foreground text-sm">دسته‌بندی‌ها</p>
+                                        <p class="text-2xl font-bold text-foreground" data-bind="stats.totalCategories">۴</p>
+                                    </div>
+                                    <div class="bg-secondary/20 p-3 rounded-full">
+                                        <i class="fas fa-list text-secondary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-lg border border-border" data-mock="true">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-muted-foreground text-sm">آیتم‌های فعال</p>
+                                        <p class="text-2xl font-bold text-foreground" data-bind="stats.activeItems">۲۰</p>
+                                    </div>
+                                    <div class="bg-accent/20 p-3 rounded-full">
+                                        <i class="fas fa-check-circle text-accent"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-lg border border-border" data-mock="true">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-muted-foreground text-sm">میانگین قیمت</p>
+                                        <p class="text-2xl font-bold text-foreground" data-bind="stats.avgPrice">۵۲,۰۰۰ ت</p>
+                                    </div>
+                                    <div class="bg-primary/20 p-3 rounded-full">
+                                        <i class="fas fa-dollar-sign text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: StatsCards -->
+
+                        <!-- @COMPONENT: ManagementTabs [tabbed interface for different management functions] -->
+                        <div class="bg-card rounded-xl shadow-lg border border-border">
+                            
+                            <!-- Tab Navigation -->
+                            <div class="border-b border-border">
+                                <nav class="flex">
+                                    <button class="tab-btn px-6 py-4 text-sm font-medium border-b-2 border-primary text-primary bg-primary/5">
+                                        آیتم‌های منو
+                                    </button>
+                                    <button class="tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent text-muted-foreground hover:text-foreground hover:border-border">
+                                        دسته‌بندی‌ها
+                                    </button>
+                                    <button class="tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent text-muted-foreground hover:text-foreground hover:border-border">
+                                        تنظیمات قیمت
+                                    </button>
+                                </nav>
+                            </div>
+
+                            <!-- @COMPONENT: MenuItemsManagement [tab content for managing menu items] -->
+                            <div id="menu-items-tab" class="p-6">
+                                
+                                <!-- Search and Filter Bar -->
+                                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                                    <div class="flex-1">
+                                        <div class="relative">
+                                            <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground"></i>
+                                            <input type="text" 
+                                                   placeholder="جستجو در آیتم‌های منو..." 
+                                                   class="w-full pr-10 pl-4 py-2 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                                        </div>
+                                    </div>
+                                    
+                                    <select class="px-4 py-2 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                                        <option>همه دسته‌بندی‌ها</option>
+                                        <option>نوشیدنی‌های گرم</option>
+                                        <option>نوشیدنی‌های سرد</option>
+                                        <option>کیک و دسر</option>
+                                    </select>
+                                </div>
+
+                                <!-- Menu Items Table -->
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead>
+                                            <tr class="border-b border-border">
+                                                <th class="text-right py-3 px-4 font-semibold text-foreground">نام آیتم</th>
+                                                <th class="text-right py-3 px-4 font-semibold text-foreground">دسته‌بندی</th>
+                                                <th class="text-right py-3 px-4 font-semibold text-foreground">قیمت</th>
+                                                <th class="text-right py-3 px-4 font-semibold text-foreground">وضعیت</th>
+                                                <th class="text-right py-3 px-4 font-semibold text-foreground">عملیات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- @MAP: menuItems.map(item => ( -->
+                                            <tr class="border-b border-border hover:bg-muted/30 transition-colors" data-mock="true">
+                                                <td class="py-4 px-4">
+                                                    <div class="flex items-center gap-3">
+                                                        <!-- Coffee cup icon placeholder -->
+                                                        <div class="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
+                                                            <i class="fas fa-coffee text-primary"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="font-medium text-foreground" data-bind="item.name">اسپرسو کلاسیک</p>
+                                                            <p class="text-xs text-muted-foreground" data-bind="item.description">قهوه‌ای غلیظ و عطرآگین...</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4 px-4 text-muted-foreground" data-bind="item.category">نوشیدنی‌های گرم</td>
+                                                <td class="py-4 px-4 text-foreground font-medium" data-bind="item.price">۴۵,۰۰۰ تومان</td>
+                                                <td class="py-4 px-4">
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/20 text-accent">
+                                                        فعال
+                                                    </span>
+                                                </td>
+                                                <td class="py-4 px-4">
+                                                    <div class="flex items-center gap-2">
+                                                        <button class="text-primary hover:text-primary/80 transition-colors" data-event="click:editItem">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="text-destructive hover:text-destructive/80 transition-colors" data-event="click:deleteItem">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                        <label class="inline-flex items-center cursor-pointer">
+                                                            <input type="checkbox" checked class="sr-only peer">
+                                                            <div class="relative w-9 h-5 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            
+                                            <tr class="border-b border-border hover:bg-muted/30 transition-colors" data-mock="true">
+                                                <td class="py-4 px-4">
+                                                    <div class="flex items-center gap-3">
+                                                        <div class="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
+                                                            <i class="fas fa-coffee text-primary"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="font-medium text-foreground">کاپوچینو هنری</p>
+                                                            <p class="text-xs text-muted-foreground">ترکیبی هماهنگ از اسپرسو...</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4 px-4 text-muted-foreground">نوشیدنی‌های گرم</td>
+                                                <td class="py-4 px-4 text-foreground font-medium">۵۵,۰۰۰ تومان</td>
+                                                <td class="py-4 px-4">
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/20 text-accent">
+                                                        فعال
+                                                    </span>
+                                                </td>
+                                                <td class="py-4 px-4">
+                                                    <div class="flex items-center gap-2">
+                                                        <button class="text-primary hover:text-primary/80 transition-colors">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button class="text-destructive hover:text-destructive/80 transition-colors">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                        <label class="inline-flex items-center cursor-pointer">
+                                                            <input type="checkbox" checked class="sr-only peer">
+                                                            <div class="relative w-9 h-5 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <!-- @END_MAP )) -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Pagination -->
+                                <div class="flex items-center justify-between mt-6">
+                                    <p class="text-sm text-muted-foreground">نمایش ۱ تا ۱۰ از ۲۴ آیتم</p>
+                                    <div class="flex items-center gap-2">
+                                        <button class="px-3 py-2 border border-border rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
+                                            قبلی
+                                        </button>
+                                        <button class="px-3 py-2 bg-primary text-primary-foreground rounded-lg">۱</button>
+                                        <button class="px-3 py-2 border border-border rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">۲</button>
+                                        <button class="px-3 py-2 border border-border rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">۳</button>
+                                        <button class="px-3 py-2 border border-border rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
+                                            بعدی
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- @END_COMPONENT: MenuItemsManagement -->
+
+                        </div>
+                        <!-- @END_COMPONENT: ManagementTabs -->
+                        
+                    </div>
+                    <!-- @END_COMPONENT: AdminDashboard -->
+
+                </main>
+                <!-- @END_COMPONENT: AdminContent -->
+                
+            </div>
+            
+        </div>
+        <!-- @END_COMPONENT: AdminPanel -->
+
+    </div>
+    <!-- @END_COMPONENT: AppContainer -->
+
+    <!-- @COMPONENT: EditItemModal [modal for editing menu items] -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-background/80 backdrop-blur-sm">
+        <div class="bg-card rounded-2xl shadow-2xl border border-border w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            
+            <div class="flex items-center justify-between p-6 border-b border-border">
+                <h3 class="text-xl font-semibold text-foreground">ویرایش آیتم منو</h3>
+                <button id="close-modal" class="text-muted-foreground hover:text-foreground transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form class="p-6 space-y-6">
+                <!-- @STATE: editingItem:object = null -->
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">نام آیتم</label>
+                        <input type="text" 
+                               value="اسپرسو کلاسیک" 
+                               data-bind="editingItem.name"
+                               class="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">دسته‌بندی</label>
+                        <select class="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-ring focus:outline-none" data-bind="editingItem.category">
+                            <option>نوشیدنی‌های گرم</option>
+                            <option>نوشیدنی‌های سرد</option>
+                            <option>کیک و دسر</option>
+                            <option>صبحانه و ناهار</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">توضیحات</label>
+                    <textarea rows="3" 
+                              data-bind="editingItem.description"
+                              placeholder="توضیحات آیتم منو را وارد کنید..."
+                              class="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-ring focus:outline-none resize-none">قهوه‌ای غلیظ و عطرآگین تهیه شده از بهترین دانه‌های قهوه ایتالیایی</textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">قیمت (تومان)</label>
+                        <input type="number" 
+                               value="45000"
+                               data-bind="editingItem.price"
+                               class="w-full px-3 py-2 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-ring focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">وضعیت</label>
+                        <div class="flex items-center gap-3">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer" data-bind="editingItem.isAvailable">
+                                <div class="relative w-11 h-6 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                            <span class="text-sm text-foreground">فعال</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">تصویر آیتم</label>
+                    <div class="border-2 border-dashed border-border rounded-lg p-6 text-center hover:border-primary/50 transition-colors cursor-pointer">
+                        <i class="fas fa-cloud-upload-alt text-3xl text-muted-foreground mb-2"></i>
+                        <p class="text-sm text-muted-foreground">فایل تصویر را اینجا بکشید یا کلیک کنید</p>
+                        <input type="file" class="hidden" accept="image/*" data-implementation="File upload component needed">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-4 pt-6">
+                    <button type="button" class="px-6 py-2 border border-border rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
+                        انصراف
+                    </button>
+                    <button type="submit" 
+                            class="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl"
+                            data-event="click:saveItem">
+                        ذخیره تغییرات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: EditItemModal -->
+
+    <script>
+    // TODO: Implement business logic, API calls, and state management
+    
+    (function() {
+        // View switching functionality
+        const customerViewBtn = document.getElementById('customer-view-btn');
+        const adminViewBtn = document.getElementById('admin-view-btn');
+        const customerView = document.getElementById('customer-view');
+        const adminView = document.getElementById('admin-view');
+        
+        customerViewBtn.addEventListener('click', function() {
+            customerView.classList.remove('hidden');
+            adminView.classList.add('hidden');
+            customerViewBtn.classList.add('bg-primary', 'text-primary-foreground');
+            customerViewBtn.classList.remove('text-muted-foreground');
+            adminViewBtn.classList.remove('bg-primary', 'text-primary-foreground');
+            adminViewBtn.classList.add('text-muted-foreground');
+        });
+        
+        adminViewBtn.addEventListener('click', function() {
+            adminView.classList.remove('hidden');
+            customerView.classList.add('hidden');
+            adminViewBtn.classList.add('bg-primary', 'text-primary-foreground');
+            adminViewBtn.classList.remove('text-muted-foreground');
+            customerViewBtn.classList.remove('bg-primary', 'text-primary-foreground');
+            customerViewBtn.classList.add('text-muted-foreground');
+        });
+        
+        // Category navigation
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-primary-foreground', 'shadow-md');
+                    b.classList.add('text-muted-foreground');
+                });
+                this.classList.add('bg-primary', 'text-primary-foreground', 'shadow-md');
+                this.classList.remove('text-muted-foreground');
+                
+                // TODO: Filter menu items by category
+            });
+        });
+        
+        // Admin navigation
+        const adminNavBtns = document.querySelectorAll('.admin-nav-btn');
+        adminNavBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                adminNavBtns.forEach(b => {
+                    b.classList.remove('bg-primary-foreground/20');
+                });
+                this.classList.add('bg-primary-foreground/20');
+                
+                // TODO: Switch admin content based on selected navigation
+            });
+        });
+        
+        // Tab switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tabBtns.forEach(b => {
+                    b.classList.remove('border-primary', 'text-primary', 'bg-primary/5');
+                    b.classList.add('border-transparent', 'text-muted-foreground');
+                });
+                this.classList.add('border-primary', 'text-primary', 'bg-primary/5');
+                this.classList.remove('border-transparent', 'text-muted-foreground');
+                
+                // TODO: Switch tab content
+            });
+        });
+        
+        // Modal functionality
+        const editModal = document.getElementById('edit-modal');
+        const closeModal = document.getElementById('close-modal');
+        
+        // Open modal when edit button is clicked
+        document.querySelectorAll('[data-event="click:editItem"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                editModal.classList.remove('hidden');
+                editModal.classList.add('flex');
+                // TODO: Populate modal with item data
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            editModal.classList.add('hidden');
+            editModal.classList.remove('flex');
+        });
+        
+        // Close modal when clicking outside
+        editModal.addEventListener('click', function(e) {
+            if (e.target === editModal) {
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+            }
+        });
+        
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // TODO: Handle form submission and API calls
+            console.log('Form submitted - implement save logic');
+        });
+    })();
+    </script>
+
+</body>
+</html>
