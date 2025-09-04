@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import multer from "multer";
 import path from "path";
@@ -39,7 +40,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Serve uploaded files statically
-  app.use('/uploads', require('express').static(uploadsDir));
+  app.use('/uploads', express.static(uploadsDir));
 
   // File upload endpoint
   app.post("/api/upload", upload.single('image'), (req, res) => {

@@ -9,10 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Edit, Trash2, Coffee, List, DollarSign, BarChart } from "lucide-react";
+import { Plus, Edit, Trash2, Coffee, List, DollarSign, BarChart, Settings } from "lucide-react";
 import EditItemModal from "./edit-item-modal";
 import AddCategoryModal from "./add-category-modal";
 import EditCategoryModal from "./edit-category-modal";
+import ChangePasswordModal from "./change-password-modal";
 import type { MenuItemWithCategory, Category } from "@shared/schema";
 
 interface Stats {
@@ -27,6 +28,7 @@ export default function AdminPanel() {
   const [editingItem, setEditingItem] = useState<MenuItemWithCategory | null>(null);
   const [showAddCategory, setShowAddCategory] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [showChangePassword, setShowChangePassword] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
 
@@ -186,6 +188,15 @@ export default function AdminPanel() {
               </div>
               
               <div className="flex items-center gap-4">
+                <Button 
+                  onClick={() => setShowChangePassword(true)}
+                  variant="outline"
+                  className="text-primary border-primary hover:bg-primary hover:text-primary-foreground rounded-full"
+                  data-testid="button-change-password"
+                >
+                  <Settings className="h-4 w-4 mr-2" />
+                  تغییر رمز عبور
+                </Button>
                 <Button 
                   onClick={() => setEditingItem({} as MenuItemWithCategory)}
                   className="floating-btn text-primary-foreground shadow-lg hover:shadow-xl"
@@ -511,6 +522,12 @@ export default function AdminPanel() {
             setEditingCategory(null);
             refetchCategories();
           }}
+        />
+      )}
+
+      {showChangePassword && (
+        <ChangePasswordModal
+          onClose={() => setShowChangePassword(false)}
         />
       )}
     </div>
