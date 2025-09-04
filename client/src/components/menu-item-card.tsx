@@ -15,26 +15,18 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
         <img 
           src={item.imageUrl} 
           alt={item.name} 
-          className="w-full h-48 object-cover"
+          className="w-full h-32 object-cover"
           data-testid={`img-item-${item.id}`}
         />
       )}
       
-      <div className="p-6">
-        <div className="text-center space-y-4">
-          <h3 className="text-xl font-semibold text-foreground" data-testid={`text-item-name-${item.id}`}>
+      <div className="p-4">
+        <div className="text-center space-y-3">
+          <h3 className="text-lg font-semibold text-foreground" data-testid={`text-item-name-${item.id}`}>
             {item.name}
           </h3>
-          <div className="price-tag text-primary-foreground px-6 py-3 rounded-full text-lg font-bold mx-auto inline-block" data-testid={`text-item-price-${item.id}`}>
+          <div className="price-tag text-primary-foreground px-4 py-2 rounded-full text-base font-bold mx-auto inline-block" data-testid={`text-item-price-${item.id}`}>
             {formatPrice(item.price)}
-          </div>
-          <div className="flex items-center justify-center gap-2">
-            <div className="flex text-accent text-sm">
-              {[...Array(5)].map((_, i) => (
-                <i key={i} className="fas fa-star"></i>
-              ))}
-            </div>
-            <span className="text-xs text-muted-foreground">(عالی)</span>
           </div>
         </div>
       </div>
