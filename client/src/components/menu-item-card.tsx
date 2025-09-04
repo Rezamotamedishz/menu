@@ -21,24 +21,21 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
       )}
       
       <div className="p-6">
-        <div className="flex justify-between items-start mb-3">
+        <div className="text-center space-y-4">
           <h3 className="text-xl font-semibold text-foreground" data-testid={`text-item-name-${item.id}`}>
             {item.name}
           </h3>
-          <span className="price-tag text-accent-foreground px-3 py-1 rounded-full text-sm font-bold" data-testid={`text-item-price-${item.id}`}>
+          <div className="price-tag text-primary-foreground px-6 py-3 rounded-full text-lg font-bold mx-auto inline-block" data-testid={`text-item-price-${item.id}`}>
             {formatPrice(item.price)}
-          </span>
-        </div>
-        <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`text-item-description-${item.id}`}>
-          {item.description}
-        </p>
-        <div className="flex items-center gap-2 mt-4">
-          <div className="flex text-accent text-sm">
-            {[...Array(5)].map((_, i) => (
-              <i key={i} className="fas fa-star"></i>
-            ))}
           </div>
-          <span className="text-xs text-muted-foreground">(عالی)</span>
+          <div className="flex items-center justify-center gap-2">
+            <div className="flex text-accent text-sm">
+              {[...Array(5)].map((_, i) => (
+                <i key={i} className="fas fa-star"></i>
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground">(عالی)</span>
+          </div>
         </div>
       </div>
     </div>

@@ -18,7 +18,6 @@ import type { MenuItemWithCategory, Category } from "@shared/schema";
 
 const formSchema = z.object({
   name: z.string().min(1, "نام آیتم الزامی است"),
-  description: z.string().min(1, "توضیحات الزامی است"),
   price: z.number().min(1, "قیمت باید بیشتر از صفر باشد"),
   categoryId: z.string().min(1, "دسته‌بندی الزامی است"),
   imageUrl: z.string().optional(),
@@ -44,7 +43,6 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: item.name || "",
-      description: item.description || "",
       price: item.price || 0,
       categoryId: item.categoryId || "",
       imageUrl: item.imageUrl || "",
@@ -152,25 +150,6 @@ export default function EditItemModal({ item, categories, onClose, onSave }: Edi
                 )}
               />
             </div>
-
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>توضیحات</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      rows={3}
-                      placeholder="توضیحات آیتم منو را وارد کنید..."
-                      {...field}
-                      data-testid="textarea-item-description"
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField

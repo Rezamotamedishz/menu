@@ -14,7 +14,6 @@ export const categories = pgTable("categories", {
 export const menuItems = pgTable("menu_items", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
-  description: text("description").notNull(),
   price: integer("price").notNull(), // Price in tomans
   categoryId: varchar("category_id").notNull().references(() => categories.id, { onDelete: "cascade" }),
   imageUrl: text("image_url"),

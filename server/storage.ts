@@ -74,7 +74,6 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "اسپرسو کلاسیک",
-        description: "قهوه‌ای غلیظ و عطرآگین تهیه شده از بهترین دانه‌های قهوه ایتالیایی",
         price: 45000,
         categoryId: hotDrinks.id,
         imageUrl: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
@@ -85,7 +84,6 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "کاپوچینو هنری",
-        description: "ترکیبی هماهنگ از اسپرسو، شیر بخارپز و کف شیر با هنر لته آرت",
         price: 55000,
         categoryId: hotDrinks.id,
         imageUrl: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
@@ -96,7 +94,6 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "قهوه ترک سنتی",
-        description: "قهوه‌ای اصیل و سنتی با طعمی منحصر به فرد، همراه با شیرینی محلی",
         price: 38000,
         categoryId: hotDrinks.id,
         imageUrl: "https://images.unsplash.com/photo-1497636577773-f1231844b336?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
@@ -107,7 +104,6 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "آیس کافی کارامل",
-        description: "قهوه سرد با خامه و سس کارامل خانگی، مناسب روزهای گرم",
         price: 62000,
         categoryId: coldDrinks.id,
         imageUrl: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
@@ -118,7 +114,6 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "اسموتی میوه‌ای طبیعی",
-        description: "ترکیبی از میوه‌های تازه فصل با شیر بادام و عسل طبیعی",
         price: 48000,
         categoryId: coldDrinks.id,
         imageUrl: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
@@ -129,7 +124,6 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "کیک شکلاتی خانگی",
-        description: "کیک شکلاتی مرطوب با کرم شکلات تلخ و تزئین میوه‌های تازه",
         price: 75000,
         categoryId: desserts.id,
         imageUrl: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",

@@ -351,9 +351,6 @@ export default function AdminPanel() {
                                   <p className="font-medium text-foreground" data-testid={`text-item-name-${item.id}`}>
                                     {item.name}
                                   </p>
-                                  <p className="text-xs text-muted-foreground truncate max-w-40">
-                                    {item.description}
-                                  </p>
                                 </div>
                               </div>
                             </td>
