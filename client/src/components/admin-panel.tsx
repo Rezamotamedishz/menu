@@ -122,7 +122,7 @@ export default function AdminPanel() {
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className="admin-sidebar w-64 min-h-screen text-primary-foreground shadow-xl">
+        <aside className="admin-sidebar w-64 min-h-screen text-primary shadow-xl">
           <div className="p-6">
             <h2 className="text-xl font-bold mb-8 text-center" data-testid="text-admin-title">پنل مدیریت منو</h2>
             
@@ -130,8 +130,8 @@ export default function AdminPanel() {
               <Button
                 onClick={() => setSelectedTab("dashboard")}
                 variant="ghost"
-                className={`w-full justify-start gap-3 text-primary-foreground hover:bg-primary-foreground/10 ${
-                  selectedTab === "dashboard" ? "bg-primary-foreground/20" : ""
+                className={`w-full justify-start gap-3 text-primary hover:bg-primary/10 ${
+                  selectedTab === "dashboard" ? "bg-primary/20" : ""
                 }`}
                 data-testid="button-dashboard-tab"
               >
@@ -141,8 +141,8 @@ export default function AdminPanel() {
               <Button
                 onClick={() => setSelectedTab("categories")}
                 variant="ghost"
-                className={`w-full justify-start gap-3 text-primary-foreground hover:bg-primary-foreground/10 ${
-                  selectedTab === "categories" ? "bg-primary-foreground/20" : ""
+                className={`w-full justify-start gap-3 text-primary hover:bg-primary/10 ${
+                  selectedTab === "categories" ? "bg-primary/20" : ""
                 }`}
                 data-testid="button-categories-tab"
               >
@@ -152,8 +152,8 @@ export default function AdminPanel() {
               <Button
                 onClick={() => setSelectedTab("items")}
                 variant="ghost"
-                className={`w-full justify-start gap-3 text-primary-foreground hover:bg-primary-foreground/10 ${
-                  selectedTab === "items" ? "bg-primary-foreground/20" : ""
+                className={`w-full justify-start gap-3 text-primary hover:bg-primary/10 ${
+                  selectedTab === "items" ? "bg-primary/20" : ""
                 }`}
                 data-testid="button-items-tab"
               >
@@ -163,8 +163,8 @@ export default function AdminPanel() {
               <Button
                 onClick={() => setSelectedTab("pricing")}
                 variant="ghost"
-                className={`w-full justify-start gap-3 text-primary-foreground hover:bg-primary-foreground/10 ${
-                  selectedTab === "pricing" ? "bg-primary-foreground/20" : ""
+                className={`w-full justify-start gap-3 text-primary hover:bg-primary/10 ${
+                  selectedTab === "pricing" ? "bg-primary/20" : ""
                 }`}
                 data-testid="button-pricing-tab"
               >
