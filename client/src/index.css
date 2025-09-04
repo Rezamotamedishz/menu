@@ -1,43 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Lalezar:wght@400&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Emerald & Cream Theme */
-  --background: hsl(48, 96%, 89%); /* Cream background */
-  --foreground: hsl(215, 25%, 27%); /* Dark gray text */
-  --card: hsl(48, 100%, 97%); /* Light cream cards */
-  --card-foreground: hsl(215, 25%, 27%);
-  --popover: hsl(48, 100%, 97%);
-  --popover-foreground: hsl(215, 25%, 27%);
-  --primary: hsl(160, 84%, 39%); /* Emerald green */
-  --primary-foreground: hsl(48, 100%, 97%);
-  --secondary: hsl(84, 100%, 59%); /* Sage green */
-  --secondary-foreground: hsl(215, 25%, 27%);
-  --muted: hsl(48, 30%, 85%); /* Muted cream */
-  --muted-foreground: hsl(215, 13%, 65%);
-  --accent: hsl(45, 93%, 47%); /* Warm amber */
-  --accent-foreground: hsl(215, 25%, 27%);
+  /* Custom Green & Light Cream Theme */
+  --background: hsl(48, 100%, 95%); /* Lighter cream background */
+  --foreground: hsl(140, 100%, 9%); /* Dark green text */
+  --card: hsl(48, 100%, 98%); /* Very light cream cards */
+  --card-foreground: hsl(140, 100%, 9%);
+  --popover: hsl(48, 100%, 98%);
+  --popover-foreground: hsl(140, 100%, 9%);
+  --primary: hsl(140, 100%, 9%); /* Custom green #023020 */
+  --primary-foreground: hsl(48, 100%, 98%);
+  --secondary: hsl(140, 80%, 20%); /* Lighter green */
+  --secondary-foreground: hsl(48, 100%, 98%);
+  --muted: hsl(48, 40%, 90%); /* Light muted cream */
+  --muted-foreground: hsl(140, 60%, 25%);
+  --accent: hsl(140, 100%, 9%); /* Green accent */
+  --accent-foreground: hsl(48, 100%, 98%);
   --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(48, 100%, 97%);
-  --border: hsl(160, 20%, 82%);
-  --input: hsl(48, 100%, 97%);
-  --ring: hsl(160, 84%, 39%);
-  --chart-1: hsl(160, 84%, 39%);
-  --chart-2: hsl(159, 100%, 36%);
-  --chart-3: hsl(42, 92%, 56%);
-  --chart-4: hsl(147, 78%, 42%);
-  --chart-5: hsl(341, 75%, 51%);
-  --sidebar: hsl(48, 100%, 97%);
-  --sidebar-foreground: hsl(215, 25%, 27%);
-  --sidebar-primary: hsl(160, 84%, 39%);
-  --sidebar-primary-foreground: hsl(48, 100%, 97%);
-  --sidebar-accent: hsl(45, 93%, 47%);
-  --sidebar-accent-foreground: hsl(215, 25%, 27%);
-  --sidebar-border: hsl(160, 20%, 82%);
-  --sidebar-ring: hsl(160, 84%, 39%);
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Source Sans Pro', serif;
+  --destructive-foreground: hsl(48, 100%, 98%);
+  --border: hsl(140, 30%, 85%);
+  --input: hsl(48, 100%, 98%);
+  --ring: hsl(140, 100%, 9%);
+  --chart-1: hsl(140, 100%, 9%);
+  --chart-2: hsl(140, 80%, 20%);
+  --chart-3: hsl(140, 60%, 30%);
+  --chart-4: hsl(140, 40%, 40%);
+  --chart-5: hsl(140, 20%, 50%);
+  --sidebar: hsl(140, 100%, 9%);
+  --sidebar-foreground: hsl(48, 100%, 98%);
+  --sidebar-primary: hsl(48, 100%, 98%);
+  --sidebar-primary-foreground: hsl(140, 100%, 9%);
+  --sidebar-accent: hsl(140, 80%, 20%);
+  --sidebar-accent-foreground: hsl(48, 100%, 98%);
+  --sidebar-border: hsl(140, 30%, 15%);
+  --sidebar-ring: hsl(48, 100%, 98%);
+  --font-sans: 'Lalezar', system-ui, sans-serif;
+  --font-serif: 'Lalezar', serif;
   --font-mono: ui-monospace, monospace;
   --radius: 0.75rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(160, 84%, 39% / 0.00);
@@ -53,40 +54,40 @@
 }
 
 .dark {
-  --background: hsl(215, 28%, 12%);
+  --background: hsl(140, 100%, 5%);
   --foreground: hsl(48, 95%, 95%);
-  --card: hsl(215, 28%, 17%);
+  --card: hsl(140, 80%, 8%);
   --card-foreground: hsl(48, 95%, 95%);
-  --popover: hsl(215, 28%, 17%);
+  --popover: hsl(140, 80%, 8%);
   --popover-foreground: hsl(48, 95%, 95%);
-  --primary: hsl(160, 84%, 39%);
-  --primary-foreground: hsl(48, 100%, 97%);
-  --secondary: hsl(215, 28%, 22%);
+  --primary: hsl(140, 100%, 9%);
+  --primary-foreground: hsl(48, 100%, 98%);
+  --secondary: hsl(140, 60%, 15%);
   --secondary-foreground: hsl(48, 95%, 95%);
-  --muted: hsl(215, 28%, 22%);
-  --muted-foreground: hsl(215, 20%, 65%);
-  --accent: hsl(215, 28%, 22%);
+  --muted: hsl(140, 40%, 12%);
+  --muted-foreground: hsl(140, 20%, 65%);
+  --accent: hsl(140, 100%, 9%);
   --accent-foreground: hsl(48, 95%, 95%);
   --destructive: hsl(0, 62%, 30%);
   --destructive-foreground: hsl(48, 95%, 95%);
-  --border: hsl(215, 28%, 22%);
-  --input: hsl(215, 28%, 22%);
-  --ring: hsl(160, 84%, 39%);
-  --chart-1: hsl(160, 84%, 39%);
-  --chart-2: hsl(159, 100%, 36%);
-  --chart-3: hsl(42, 92%, 56%);
-  --chart-4: hsl(147, 78%, 42%);
-  --chart-5: hsl(341, 75%, 51%);
-  --sidebar: hsl(215, 28%, 17%);
+  --border: hsl(140, 30%, 20%);
+  --input: hsl(140, 40%, 12%);
+  --ring: hsl(140, 100%, 9%);
+  --chart-1: hsl(140, 100%, 9%);
+  --chart-2: hsl(140, 80%, 20%);
+  --chart-3: hsl(140, 60%, 30%);
+  --chart-4: hsl(140, 40%, 40%);
+  --chart-5: hsl(140, 20%, 50%);
+  --sidebar: hsl(140, 100%, 5%);
   --sidebar-foreground: hsl(48, 95%, 95%);
-  --sidebar-primary: hsl(160, 84%, 39%);
-  --sidebar-primary-foreground: hsl(48, 100%, 97%);
-  --sidebar-accent: hsl(215, 28%, 22%);
+  --sidebar-primary: hsl(140, 100%, 9%);
+  --sidebar-primary-foreground: hsl(48, 100%, 98%);
+  --sidebar-accent: hsl(140, 60%, 15%);
   --sidebar-accent-foreground: hsl(48, 95%, 95%);
-  --sidebar-border: hsl(215, 28%, 22%);
-  --sidebar-ring: hsl(160, 84%, 39%);
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Source Sans Pro', serif;
+  --sidebar-border: hsl(140, 30%, 15%);
+  --sidebar-ring: hsl(140, 100%, 9%);
+  --font-sans: 'Lalezar', system-ui, sans-serif;
+  --font-serif: 'Lalezar', serif;
   --font-mono: ui-monospace, monospace;
   --radius: 0.75rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(160, 84%, 39% / 0.00);
@@ -122,15 +123,16 @@
   }
   
   .admin-sidebar {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(160, 70%, 45%) 100%);
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(140, 80%, 15%) 100%);
   }
   
   .price-tag {
-    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(45, 80%, 55%) 100%);
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(140, 80%, 15%) 100%);
+    color: hsl(var(--primary-foreground));
   }
   
   .floating-btn {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(140, 80%, 15%) 100%);
     transition: all 0.3s ease;
   }
   
