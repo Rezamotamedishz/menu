@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Check } from "lucide-react";
+import { Check, Upload, X } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface ImageGalleryModalProps {
   onSelect: (imageUrl: string) => void;
@@ -33,14 +34,86 @@ const cafeImages = [
 export default function ImageGalleryModal({ onSelect, onClose }: ImageGalleryModalProps) {
   const [selectedImage, setSelectedImage] = useState<string>("");
   const [customUrl, setCustomUrl] = useState<string>("");
+  const [uploadedImage, setUploadedImage] = useState<string>("");
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    // Check file type
+    if (!file.type.startsWith('image/')) {
+      toast({
+        title: "خطا",
+        description: "لطفاً فقط فایل‌های تصویری انتخاب کنید",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Check file size (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      toast({
+        title: "خطا",
+        description: "حجم فایل نباید بیشتر از ۵ مگابایت باشد",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsUploading(true);
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Upload failed');
+      }
+
+      const result = await response.json();
+      const fullUrl = window.location.origin + result.url;
+      setUploadedImage(fullUrl);
+      setSelectedImage("");
+      setCustomUrl("");
+      
+      toast({
+        title: "موفقیت",
+        description: "عکس با موفقیت آپلود شد",
+      });
+    } catch (error) {
+      toast({
+        title: "خطا",
+        description: "خطا در آپلود عکس",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const handleSelect = () => {
-    if (customUrl) {
+    if (uploadedImage) {
+      onSelect(uploadedImage);
+    } else if (customUrl) {
       onSelect(customUrl);
     } else if (selectedImage) {
       onSelect(selectedImage);
     }
     onClose();
+  };
+
+  const clearUploadedImage = () => {
+    setUploadedImage("");
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   return (
@@ -51,6 +124,49 @@ export default function ImageGalleryModal({ onSelect, onClose }: ImageGalleryMod
         </DialogHeader>
         
         <div className="space-y-6">
+          {/* File Upload */}
+          <div>
+            <Label>آپلود عکس از دستگاه:</Label>
+            <div className="mt-2 space-y-3">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                className="hidden"
+                id="file-upload"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+                className="w-full rounded-full border-2 border-dashed border-primary/30 hover:border-primary/50 py-8"
+                data-testid="button-upload-image"
+              >
+                <Upload className="h-6 w-6 mr-2" />
+                {isUploading ? "در حال آپلود..." : "انتخاب عکس از دستگاه"}
+              </Button>
+              
+              {uploadedImage && (
+                <div className="relative rounded-3xl overflow-hidden border border-border max-w-xs">
+                  <img
+                    src={uploadedImage}
+                    alt="عکس آپلود شده"
+                    className="w-full h-32 object-cover"
+                  />
+                  <button
+                    onClick={clearUploadedImage}
+                    className="absolute top-2 right-2 bg-destructive text-destructive-foreground rounded-full p-1 hover:bg-destructive/80"
+                    data-testid="button-clear-uploaded"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
           {/* Custom URL Input */}
           <div>
             <Label htmlFor="custom-url">یا آدرس تصویر دلخواه را وارد کنید:</Label>
@@ -62,6 +178,7 @@ export default function ImageGalleryModal({ onSelect, onClose }: ImageGalleryMod
               onChange={(e) => {
                 setCustomUrl(e.target.value);
                 setSelectedImage("");
+                setUploadedImage("");
               }}
               className="mt-2 rounded-full"
               data-testid="input-custom-image-url"
@@ -83,6 +200,7 @@ export default function ImageGalleryModal({ onSelect, onClose }: ImageGalleryMod
                   onClick={() => {
                     setSelectedImage(imageUrl);
                     setCustomUrl("");
+                    setUploadedImage("");
                   }}
                   data-testid={`gallery-image-${index}`}
                 >
@@ -104,12 +222,12 @@ export default function ImageGalleryModal({ onSelect, onClose }: ImageGalleryMod
           </div>
 
           {/* Preview */}
-          {(selectedImage || customUrl) && (
+          {(selectedImage || customUrl || uploadedImage) && (
             <div>
               <Label>پیش‌نمایش:</Label>
               <div className="mt-2 rounded-3xl overflow-hidden border border-border max-w-xs">
                 <img
-                  src={customUrl || selectedImage}
+                  src={uploadedImage || customUrl || selectedImage}
                   alt="پیش‌نمایش"
                   className="w-full h-32 object-cover"
                 />
@@ -130,7 +248,7 @@ export default function ImageGalleryModal({ onSelect, onClose }: ImageGalleryMod
             </Button>
             <Button 
               onClick={handleSelect} 
-              disabled={!selectedImage && !customUrl}
+              disabled={!selectedImage && !customUrl && !uploadedImage}
               className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full"
               data-testid="button-select-image"
             >
