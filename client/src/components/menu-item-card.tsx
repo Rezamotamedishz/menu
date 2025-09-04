@@ -40,7 +40,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
                 {formatPrice(item.price)}
               </div>
             )}
-            <div className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-base font-bold mx-auto inline-block" data-testid={`text-item-price-${item.id}`}>
+            <div className="text-primary text-base font-bold" data-testid={`text-item-price-${item.id}`}>
               {formatPrice(discountedPrice)}
             </div>
           </div>
