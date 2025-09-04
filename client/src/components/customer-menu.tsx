@@ -65,7 +65,7 @@ export default function CustomerMenu() {
         
         <div className="relative container mx-auto px-6 py-16 text-center">
           <h1 className="text-5xl md:text-6xl font-bold mb-4 text-foreground font-serif" data-testid="text-cafe-title">
-            کافه آرامش
+            کافه ماموت
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed" data-testid="text-cafe-description">
             تجربه‌ای فراموش‌نشدنی از طعم‌های اصیل قهوه و دسرهای خانگی در فضایی دنج و آرامش‌بخش
