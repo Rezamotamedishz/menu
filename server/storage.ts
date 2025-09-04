@@ -159,6 +159,8 @@ export class MemStorage implements IStorage {
       ...insertCategory,
       id,
       createdAt: new Date(),
+      icon: insertCategory.icon || "fas fa-utensils",
+      orderIndex: insertCategory.orderIndex || 0,
     };
     this.categories.set(id, category);
     return category;
@@ -223,6 +225,9 @@ export class MemStorage implements IStorage {
       ...insertMenuItem,
       id,
       createdAt: new Date(),
+      orderIndex: insertMenuItem.orderIndex || 0,
+      isAvailable: insertMenuItem.isAvailable ?? true,
+      imageUrl: insertMenuItem.imageUrl || null,
     };
     this.menuItems.set(id, menuItem);
     return menuItem;
